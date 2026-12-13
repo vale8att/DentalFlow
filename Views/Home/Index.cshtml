@@ -1,10 +1,22 @@
 @{ ViewData["Title"] = "Panel principal"; }
+@if (ViewBag.UpcomingOrders != null && ((List<DentalFlow.Models.WorkOrder>)ViewBag.UpcomingOrders).Count > 0)
+{
+    <div class="alert alert-warning">
+        <h5>⚠️ Órdenes próximas a vencer (menos de 48 horas)</h5>
+        <ul>
+            @foreach (var order in (List<DentalFlow.Models.WorkOrder>)ViewBag.UpcomingOrders)
+            {
+                <li>Orden #@order.Id - @order.WorkType - Entrega: @order.DueAt.ToString("dd/MM/yyyy HH:mm")</li>
+            }
+        </ul>
+    </div>
+}
 <div class="eyebrow">Resumen operativo</div><div class="heading"><div><h1>Panel principal</h1><p>Bienvenido a DentalFlow, sistema de gestión del Laboratorio Dental Camilo Ayala.</p></div><a class="btn" asp-controller="Orders" asp-action="Index">+ Nueva orden</a></div>
 <div class="stats">
- <div class="stat"><span>Órdenes registradas</span><b>@ViewBag.Orders</b></div>
- <div class="stat"><span>En proceso</span><b>@ViewBag.InProgress</b></div>
- <div class="stat"><span>Por entregar</span><b>@ViewBag.Pending</b></div>
- <div class="stat"><span>Saldo por cobrar</span><b>@(((decimal)ViewBag.Balance).ToString("C0", new System.Globalization.CultureInfo("es-CO")))</b></div>
+<div class="stat"><span>Órdenes registradas</span><b>@ViewBag.Orders</b></div>
+<div class="stat"><span>En proceso</span><b>@ViewBag.InProgress</b></div>
+<div class="stat"><span>Por entregar</span><b>@ViewBag.Pending</b></div>
+<div class="stat"><span>Saldo por cobrar</span><b>@(((decimal)ViewBag.Balance).ToString("C0", new System.Globalization.CultureInfo("es-CO")))</b></div>
 </div>
 <div class="panel"><h2>Órdenes recientes</h2><div class="table-wrap"><table><thead><tr><th>N.º</th><th>Paciente</th><th>Trabajo</th><th>Entrega</th><th>Estado</th></tr></thead><tbody>
 @foreach (WorkOrder o in ViewBag.Recent) { <tr><td>OT-@o.Id.ToString("000")</td><td>@o.PatientName</td><td>@o.WorkType</td><td>@o.DueAt.ToString("dd/MM/yyyy")</td><td><span class="badge">@o.Status</span></td></tr> }

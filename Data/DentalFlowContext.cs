@@ -8,6 +8,7 @@ public class DentalFlowContext(DbContextOptions<DentalFlowContext> options) : Db
     public DbSet<Contact> Contacts => Set<Contact>();
     public DbSet<WorkOrder> WorkOrders => Set<WorkOrder>();
     public DbSet<Payment> Payments => Set<Payment>();
+    public DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
