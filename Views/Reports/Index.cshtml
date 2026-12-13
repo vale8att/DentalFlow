@@ -1,0 +1,6 @@
+@model IEnumerable<WorkOrder>
+@{ ViewData["Title"] = "Reportes"; }
+<div class="eyebrow">Información para decisiones</div><h1>Reportes</h1><p>Resumen operativo de órdenes, estados y saldos por cobrar.</p>
+<div class="stats"><div class="stat"><span>Contactos registrados</span><b>@ViewBag.Contacts</b></div><div class="stat"><span>Órdenes entregadas</span><b>@ViewBag.Delivered</b></div><div class="stat"><span>Órdenes vencidas sin entregar</span><b>@ViewBag.Late</b></div></div>
+<div class="panel"><h2>Resumen financiero</h2><p>Valor total: <strong>@(((decimal)ViewBag.Total).ToString("C0", new System.Globalization.CultureInfo("es-CO")))</strong></p><p>Abonos: <strong>@(((decimal)ViewBag.Paid).ToString("C0", new System.Globalization.CultureInfo("es-CO")))</strong></p><p>Saldo pendiente: <strong>@(((decimal)ViewBag.Balance).ToString("C0", new System.Globalization.CultureInfo("es-CO")))</strong></p></div>
+<div class="panel"><h2>Órdenes por estado</h2>@foreach (var s in ViewBag.Statuses) { <div class="statusline"><span>@s.Status</span><strong>@s.Count orden(es)</strong></div> }</div>

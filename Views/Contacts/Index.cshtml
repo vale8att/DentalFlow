@@ -1,0 +1,12 @@
+@model IEnumerable<Contact>
+@{ ViewData["Title"] = "Clientes y pacientes"; }
+<div class="eyebrow">Directorio</div><h1>Clientes y pacientes</h1><p>Registra odontólogos, clínicas y pacientes relacionados con los trabajos del laboratorio.</p>
+<div class="panel"><h2>Registrar contacto</h2><form asp-action="Create" method="post"><div class="formgrid">
+<div><label>Nombre completo *</label><input class="input" name="Name" required maxlength="120" /></div>
+<div><label>Tipo de registro</label><select class="input" name="Type"><option>Odontólogo</option><option>Clínica</option><option>Paciente</option></select></div>
+<div><label>Teléfono</label><input class="input" name="Phone" maxlength="30" /></div><div><label>Correo electrónico</label><input class="input" name="Email" type="email" maxlength="120" /></div>
+</div><button class="btn" type="submit">Guardar registro</button></form></div>
+<div class="panel"><h2>Directorio registrado</h2><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Tipo</th><th>Teléfono</th><th>Correo</th><th>Acción</th></tr></thead><tbody>
+@foreach (var c in Model) { <tr><td>@c.Name</td><td>@c.Type</td><td>@c.Phone</td><td>@c.Email</td><td><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@c.Id"/><button class="btn danger mini" type="submit">Eliminar</button></form></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="5">No hay registros todavía.</td></tr> }
+</tbody></table></div></div>

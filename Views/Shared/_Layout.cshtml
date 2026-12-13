@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DentalFlow</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <div class="brand">CAMILO AYALA<small>Laboratorio Dental</small><span>DentalFlow · Gestión de órdenes</span></div>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Panel principal</a>
+            <a asp-controller="Contacts" asp-action="Index">Clientes y pacientes</a>
+            <a asp-controller="Orders" asp-action="Index">Órdenes de trabajo</a>
+            <a asp-controller="Tracking" asp-action="Index">Trazabilidad</a>
+            <a asp-controller="Finance" asp-action="Index">Gestión financiera</a>
+            <a asp-controller="Reports" asp-action="Index">Reportes</a>
+        </nav>
+        <div class="side-note">PROYECTO ACADÉMICO<br />Actividad de implementación<br />Datos almacenados en SQL Server LocalDB.</div>
+    </aside>
+    <main class="main">
+        <header class="topbar"><strong>@ViewData["Title"]</strong><span>Laboratorio Dental Camilo Ayala</span></header>
+        <section class="content">
+            @if (TempData["Message"] is not null) { <div class="alert success">@TempData["Message"]</div> }
+            @if (TempData["Error"] is not null) { <div class="alert error">@TempData["Error"]</div> }
+            @RenderBody()
+        </section>
+    </main>
+</div>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

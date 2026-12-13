@@ -1,0 +1,15 @@
+@model IEnumerable<WorkOrder>
+@{ ViewData["Title"] = "Órdenes de trabajo"; }
+<div class="eyebrow">Producción</div><h1>Órdenes de trabajo</h1><p>Registra solicitudes, fechas de entrega, especificaciones y valores.</p>
+<div class="panel"><h2>Registrar nueva orden</h2><form asp-action="Create" method="post"><div class="formgrid">
+<div><label>Paciente *</label><input class="input" name="PatientName" required maxlength="120" /></div><div><label>Odontólogo o clínica *</label><input class="input" name="ClientName" required maxlength="120" /></div>
+<div><label>Tipo de trabajo *</label><select class="input" name="WorkType" required><option value="">Seleccionar...</option><option>Corona</option><option>Prótesis parcial</option><option>Prótesis total</option><option>Carilla</option><option>Dispositivo de ortodoncia</option><option>Otro trabajo</option></select></div>
+<div><label>Fecha de recepción *</label><input class="input" type="date" name="ReceivedAt" required /></div><div><label>Fecha de entrega *</label><input class="input" type="date" name="DueAt" required /></div>
+<div><label>Valor total (COP) *</label><input class="input" type="number" min="0" step="100" name="Amount" required /></div><div><label>Abono inicial (COP)</label><input class="input" type="number" min="0" step="100" name="initialPayment" value="0" /></div>
+<div><label>Estado inicial</label><select class="input" name="Status"><option>Recibido</option><option>En proceso</option><option>Terminado</option><option>Entregado</option></select></div>
+<div class="wide"><label>Especificaciones y observaciones</label><textarea class="input" name="Notes" rows="3" maxlength="1000"></textarea></div>
+</div><button class="btn" type="submit">Guardar orden</button></form></div>
+<div class="panel"><h2>Órdenes registradas</h2><div class="table-wrap"><table><thead><tr><th>N.º</th><th>Paciente</th><th>Cliente</th><th>Trabajo</th><th>Entrega</th><th>Valor</th><th>Estado</th><th></th></tr></thead><tbody>
+@foreach (var o in Model) { <tr><td>OT-@o.Id.ToString("000")</td><td>@o.PatientName</td><td>@o.ClientName</td><td>@o.WorkType</td><td>@o.DueAt.ToString("dd/MM/yyyy")</td><td>@o.Amount.ToString("C0", new System.Globalization.CultureInfo("es-CO"))</td><td><span class="badge">@o.Status</span></td><td><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@o.Id"/><button class="btn danger mini" type="submit">Eliminar</button></form></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="8">Todavía no hay órdenes registradas.</td></tr> }
+</tbody></table></div></div>

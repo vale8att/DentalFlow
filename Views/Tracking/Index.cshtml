@@ -1,0 +1,7 @@
+@model IEnumerable<WorkOrder>
+@{ ViewData["Title"] = "Trazabilidad"; }
+<div class="eyebrow">Control de producción</div><h1>Trazabilidad de órdenes</h1><p>Actualiza el estado de cada trabajo para mantener el seguimiento de su proceso.</p>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>N.º</th><th>Paciente</th><th>Trabajo</th><th>Fecha de entrega</th><th>Estado actual</th><th>Actualizar</th></tr></thead><tbody>
+@foreach (var o in Model) { <tr><td>OT-@o.Id.ToString("000")</td><td>@o.PatientName</td><td>@o.WorkType</td><td>@o.DueAt.ToString("dd/MM/yyyy")</td><td><span class="badge">@o.Status</span></td><td><form asp-action="UpdateStatus" method="post" class="inline"><input type="hidden" name="id" value="@o.Id"/><select class="input" name="status"><option selected="@(o.Status == "Recibido")">Recibido</option><option selected="@(o.Status == "En proceso")">En proceso</option><option selected="@(o.Status == "Terminado")">Terminado</option><option selected="@(o.Status == "Entregado")">Entregado</option></select><button class="btn mini" type="submit">Guardar</button></form></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="6">No hay órdenes para seguimiento.</td></tr> }
+</tbody></table></div></div>
